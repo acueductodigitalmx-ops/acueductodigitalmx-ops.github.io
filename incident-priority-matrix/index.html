@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident Priority Matrix Calculator (Impact and Urgency)</title>
+<meta name="description" content="Get incident priority P1 to P4 from impact and urgency, then check whether it should be declared a major incident. Based on ITIL.">
+<link rel="canonical" href="https://acueductodigitalmx-ops.github.io/incident-priority-matrix/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Incident Priority Matrix Calculator (Impact and Urgency)">
+<meta property="og:description" content="Get incident priority P1 to P4 from impact and urgency, then check whether it should be declared a major incident. Based on ITIL.">
+<meta property="og:url" content="https://acueductodigitalmx-ops.github.io/incident-priority-matrix/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b93d0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EIT%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Incident Priority Matrix Calculator (Impact and Urgency)", "description": "Get incident priority P1 to P4 from impact and urgency, then check whether it should be declared a major incident. Based on ITIL.", "url": "https://acueductodigitalmx-ops.github.io/incident-priority-matrix/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/">incident<span>/</span>toolbox</a>
+  <nav aria-label="Tools"><ul><li><a href="/sla-calculator/">SLA calculator</a></li><li><a href="/incident-priority-matrix/" aria-current=page>Priority matrix</a></li><li><a href="/incident-update-generator/">Update generator</a></li><li><a href="/mttr-calculator/">MTTR calculator</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+
+<p class="eyebrow">T-02 &nbsp;/&nbsp; Priority matrix</p>
+<h1>Incident priority matrix</h1>
+<p class="lede">Rate impact and urgency to get the incident priority, then check whether it meets the thresholds for a major incident. Based on the ITIL impact and urgency model.</p>
+<div class="grid2">
+  <div class="panel">
+    <fieldset><legend>Impact: how much of the business is affected?</legend><div class="choices">
+      <label class="choice"><input type="radio" name="imp" value="0" checked><span><strong>High.</strong> Whole organization or site, a business-critical service down, or external customers broadly affected.</span></label>
+      <label class="choice"><input type="radio" name="imp" value="1"><span><strong>Medium.</strong> A department, region or user group, or a critical service degraded but usable.</span></label>
+      <label class="choice"><input type="radio" name="imp" value="2"><span><strong>Low.</strong> One user or a small group, minor loss of function.</span></label>
+    </div></fieldset>
+    <fieldset><legend>Urgency: how fast does it hurt?</legend><div class="choices">
+      <label class="choice"><input type="radio" name="urg" value="0" checked><span><strong>High.</strong> Damage is immediate or growing, no workaround, or revenue, safety or a deadline at risk.</span></label>
+      <label class="choice"><input type="radio" name="urg" value="1"><span><strong>Medium.</strong> Work is slowed, a workaround exists, impact grows over hours.</span></label>
+      <label class="choice"><input type="radio" name="urg" value="2"><span><strong>Low.</strong> Can wait for normal scheduling.</span></label>
+    </div></fieldset>
+  </div>
+  <div class="panel" aria-live="polite">
+    <p class="result" style="margin-top:0">Priority<br><span class="big" id="prio"></span></p>
+    <p id="prioText" class="muted"></p>
+    <table class="matrix" aria-label="Priority matrix"><thead><tr><th></th><th>Urg. high</th><th>Urg. med</th><th>Urg. low</th></tr></thead><tbody id="mx"></tbody></table>
+  </div>
+</div>
+<div class="panel" style="margin-top:24px">
+  <h3 style="margin-top:0">Is it a major incident?</h3>
+  <p class="muted" style="margin-top:0">A major incident is not just a higher priority. It changes how the incident is run: a dedicated incident manager, leadership notified at declaration, a fixed update schedule and a formal review afterwards.</p>
+  <div class="grid2">
+    <fieldset><legend>Service</legend><div class="choices">
+      <label class="choice"><input type="checkbox" id="crit" checked><span>The affected service is classified as business-critical</span></label>
+    </div></fieldset>
+    <fieldset><legend>Thresholds met (tick any)</legend><div class="choices">
+      <label class="choice"><input type="checkbox" class="th"><span>Business operations stopped or severely degraded (production, orders, customer-facing)</span></label>
+      <label class="choice"><input type="checkbox" class="th"><span>Infrastructure: data center, multi-site network, identity, or org-wide email/collaboration</span></label>
+      <label class="choice"><input type="checkbox" class="th"><span>Confirmed security incident with service impact</span></label>
+      <label class="choice"><input type="checkbox" class="th"><span>Regulatory deadline, privacy or mandatory notification at risk</span></label>
+      <label class="choice"><input type="checkbox" class="th"><span>A P1 not restored within your agreed time (often 1 to 2 hours)</span></label>
+    </div></fieldset>
+  </div>
+  <p aria-live="polite"><span id="mi" class="badge"></span> <span id="miText"></span></p>
+</div>
+<h2>How the matrix works</h2>
+<p>Priority is impact combined with urgency. Impact describes how much of the business is affected; urgency describes how quickly the damage grows. When you are unsure between two levels, choose the higher one and revisit it as you learn more. Downgrading later costs little; recovering lost time does not.</p>
+<p>Most P1 incidents are still handled through the normal incident process. Only those that meet agreed thresholds become major incidents. Agree those thresholds with service owners before the next outage, not during it.</p>
+
+<aside class="kit" aria-label="Templates">
+  <p><strong>Need the whole process written down?</strong> The Major Incident Management Toolkit has 8 editable Word documents: classification policy, roles and RACI, a timed runbook, communication templates, review procedure and KPIs. <a href="https://acueducto.gumroad.com/l/kit-incidentes-mayores">Versión en español</a>.</p>
+  <a class="btn" href="https://acueducto.gumroad.com/l/major-incident-toolkit">See the toolkit</a>
+</aside>
+</div></main>
+<footer><div class="wrap">Incident Toolbox &middot; Free tools for IT incident and major incident managers. Calculations run in your browser; nothing you type is sent anywhere. &middot; 2026 Acueducto Digital</div></footer>
+<script>
+(function(){
+  var M=[['P1','P2','P3'],['P2','P3','P4'],['P3','P4','P4']];
+  var T={P1:'Critical. Engage resolvers immediately, update stakeholders every 30 minutes or as agreed.',P2:'High. Engage resolvers within your agreed response time; consider a bridge if it drags on.',P3:'Moderate. Handle through the normal incident queue.',P4:'Low. Schedule through normal work.'};
+  var lbl=['Impact high','Impact med','Impact low'];
+  function v(n){return +document.querySelector('input[name='+n+']:checked').value;}
+  function upd(){ var i=v('imp'),u=v('urg'),p=M[i][u];
+    document.getElementById('prio').textContent=p; document.getElementById('prioText').textContent=T[p];
+    document.getElementById('mx').innerHTML=M.map(function(r,ri){return '<tr><th>'+lbl[ri]+'</th>'+r.map(function(c,ci){return '<td class="'+(ri===i&&ci===u?'on':'')+'">'+c+'</td>';}).join('')+'</tr>';}).join('');
+    var crit=document.getElementById('crit').checked, n=document.querySelectorAll('.th:checked').length, b=document.getElementById('mi'), t=document.getElementById('miText');
+    if(crit && n>0 && (p==='P1'||p==='P2')){ b.className='badge mi'; b.textContent='DECLARE MI'; t.textContent='Business-critical service and '+n+' threshold'+(n>1?'s':'')+' met. Open the bridge and send the initial notice.'; }
+    else if(crit && n>0){ b.className='badge mi'; b.textContent='RE-CHECK'; t.textContent='A major incident threshold is met, but the priority is only '+p+'. Thresholds usually mean high impact, so re-check the impact rating above.'; }
+    else if(crit && p==='P1'){ b.className='badge mi'; b.textContent='CANDIDATE'; t.textContent='P1 on a critical service. Check the thresholds; if impact is spreading or not restored soon, declare.'; }
+    else { b.className='badge std'; b.textContent='STANDARD'; t.textContent=crit?'No threshold met. Handle as '+p+' through the normal incident process.':'Not a business-critical service, so normally not a major incident. Handle as '+p+'.'; }
+  }
+  document.querySelectorAll('input').forEach(function(e){e.addEventListener('change',upd);}); upd();
+})();
+</script>
+</body>
+</html>

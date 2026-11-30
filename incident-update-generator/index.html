@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident Communication Template Generator</title>
+<meta name="description" content="Generate incident initial notices, progress updates, leadership briefs and resolution notices from a few fields. Copy and send.">
+<link rel="canonical" href="https://acueductodigitalmx-ops.github.io/incident-update-generator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Incident Communication Template Generator">
+<meta property="og:description" content="Generate incident initial notices, progress updates, leadership briefs and resolution notices from a few fields. Copy and send.">
+<meta property="og:url" content="https://acueductodigitalmx-ops.github.io/incident-update-generator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b93d0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EIT%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Incident Communication Template Generator", "description": "Generate incident initial notices, progress updates, leadership briefs and resolution notices from a few fields. Copy and send.", "url": "https://acueductodigitalmx-ops.github.io/incident-update-generator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/">incident<span>/</span>toolbox</a>
+  <nav aria-label="Tools"><ul><li><a href="/sla-calculator/">SLA calculator</a></li><li><a href="/incident-priority-matrix/">Priority matrix</a></li><li><a href="/incident-update-generator/" aria-current=page>Update generator</a></li><li><a href="/mttr-calculator/">MTTR calculator</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+
+<p class="eyebrow">T-03 &nbsp;/&nbsp; Update generator</p>
+<h1>Incident update generator</h1>
+<p class="lede">Fill in what you know and copy a ready-to-send message. Leave a field empty and the generator uses safe wording instead of guessing.</p>
+<div class="grid2">
+  <div class="panel">
+    <div class="field"><label for="kind">Message</label><select id="kind">
+      <option value="initial">Initial notice</option><option value="progress">Progress update</option>
+      <option value="exec">Leadership brief (5 lines)</option><option value="resolved">Resolution notice</option></select></div>
+    <div class="field"><label for="inc">Incident number</label><input id="inc" type="text" placeholder="INC0048213"></div>
+    <div class="field"><label for="svc">Service</label><input id="svc" type="text" placeholder="Checkout API"></div>
+    <div class="field"><label for="state">Service state</label><select id="state"><option>unavailable</option><option>degraded</option><option>intermittently failing</option></select></div>
+    <div class="field"><label for="start">Started at</label><input id="start" type="text" placeholder="14:02 CST"></div>
+    <div class="field"><label for="impact">Impact <span class="hint">Who is affected and what they cannot do, in business terms</span></label><textarea id="impact" placeholder="Customers cannot complete orders on web and mobile"></textarea></div>
+    <div class="field"><label for="work">Workaround</label><input id="work" type="text" placeholder="Phone orders are working"></div>
+    <div class="field"><label for="act">Current actions / progress</label><textarea id="act" placeholder="Database team is rolling back last night's change"></textarea></div>
+    <div class="field"><label for="eta">Estimated restoration <span class="hint">Leave empty unless you really have one</span></label><input id="eta" type="text"></div>
+    <div class="field"><label for="dec">Decision needed from leadership</label><input id="dec" type="text" placeholder="Approve failover to secondary region by 15:00"></div>
+    <div class="field"><label for="restored">Restored at / duration <span class="hint">For resolution notices</span></label><input id="restored" type="text" placeholder="14:44, 42 minutes"></div>
+    <div class="field"><label for="next">Next update</label><input id="next" type="text" placeholder="14:45"></div>
+    <div class="field"><label for="mim">Incident manager</label><input id="mim" type="text" placeholder="Name, phone or chat handle"></div>
+  </div>
+  <div class="panel sticky">
+    <label for="out">Message</label>
+    <pre class="out" id="out" tabindex="0" aria-live="polite"></pre>
+    <div class="row-actions"><button class="btn" id="copy" type="button">Copy message</button><span id="copied" class="muted" role="status"></span></div>
+  </div>
+</div>
+<h2>What makes an incident update useful</h2>
+<p>Every message says when the next update is coming. That one line stops most people from chasing the bridge for status. Describe the impact in the reader's terms before any technical detail, and only state causes and restoration times that have been confirmed. If nothing has changed since the last update, send a short one anyway at the promised time.</p>
+<p>Leadership reads differently from technical teams. Keep their version to five lines: what is down, the business impact, where you are, an estimate only if you have one, and any decision you need from them.</p>
+
+<aside class="kit" aria-label="Templates">
+  <p><strong>Need the whole process written down?</strong> The Major Incident Management Toolkit has 8 editable Word documents: classification policy, roles and RACI, a timed runbook, communication templates, review procedure and KPIs. <a href="https://acueducto.gumroad.com/l/kit-incidentes-mayores">Versión en español</a>.</p>
+  <a class="btn" href="https://acueducto.gumroad.com/l/major-incident-toolkit">See the toolkit</a>
+</aside>
+</div></main>
+<footer><div class="wrap">Incident Toolbox &middot; Free tools for IT incident and major incident managers. Calculations run in your browser; nothing you type is sent anywhere. &middot; 2026 Acueducto Digital</div></footer>
+<script>
+(function(){
+  var ids=['kind','inc','svc','state','start','impact','work','act','eta','dec','restored','next','mim'];
+  function g(i){return (document.getElementById(i).value||'').trim();}
+  function or(v,d){return v||d;}
+  function build(){ var k=g('kind'),inc=or(g('inc'),'<incident number>'),svc=or(g('svc'),'<service>'),st=g('state'),
+      start=or(g('start'),'<start time>'),imp=or(g('impact'),'Under assessment'),work=or(g('work'),'None available yet'),
+      act=or(g('act'),'Teams are investigating'),eta=g('eta'),dec=or(g('dec'),'None'),res=or(g('restored'),'<time, duration>'),
+      next=or(g('next'),'<time>'),mim=or(g('mim'),'<name, contact>'),L=[];
+    if(k==='initial'){ L=['Subject: Major Incident '+inc+' | '+svc+' '+st,'','Status: Investigating','Started: '+start,'Impact: '+imp,'Workaround: '+work,'Current activity: '+act,'Incident manager: '+mim,'','Next update: '+next]; }
+    else if(k==='progress'){ L=['Subject: Major Incident '+inc+' | Update | '+svc,'','Status: In progress','Impact: '+imp,'','Progress since last update: '+act,'Workaround: '+work];
+      if(eta) L.push('Estimated restoration: '+eta); L=L.concat(['','Next update: '+next]); }
+    else if(k==='exec'){ L=['Subject: '+svc+' '+st+' | '+inc,'','What: '+svc+' '+st+' since '+start+'.','Business impact: '+imp,'Status: '+act,'Estimated restoration: '+(eta||'Not yet known, reassessed at '+next),'Decision needed: '+dec]; }
+    else { L=['Subject: Resolved | Major Incident '+inc+' | '+svc,'','Service restored: '+res,'Impact: '+imp,'How it was restored: '+act,'','A post-incident review will follow. If you still see problems, contact the service desk and quote '+inc+'.']; }
+    document.getElementById('out').textContent=L.join('\n'); }
+  ids.forEach(function(i){document.getElementById(i).addEventListener('input',build);}); build();
+  document.getElementById('copy').addEventListener('click',function(){ var t=document.getElementById('out').textContent, s=document.getElementById('copied');
+    function ok(){s.textContent='Copied';setTimeout(function(){s.textContent='';},2000);}
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){s.textContent='Select the text and copy it manually';});} else {s.textContent='Select the text and copy it manually';} });
+})();
+</script>
+</body>
+</html>

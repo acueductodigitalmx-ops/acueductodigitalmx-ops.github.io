@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLA Uptime Calculator: 99.9% Uptime to Downtime per Month</title>
+<meta name="description" content="Convert an SLA uptime percentage into allowed downtime per day, week, month, quarter and year, or work out uptime from downtime. Free, no sign-up.">
+<link rel="canonical" href="https://acueductodigitalmx-ops.github.io/sla-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SLA Uptime Calculator: 99.9% Uptime to Downtime per Month">
+<meta property="og:description" content="Convert an SLA uptime percentage into allowed downtime per day, week, month, quarter and year, or work out uptime from downtime. Free, no sign-up.">
+<meta property="og:url" content="https://acueductodigitalmx-ops.github.io/sla-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b93d0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EIT%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SLA Uptime Calculator", "description": "Convert an SLA uptime percentage into allowed downtime per day, week, month, quarter and year, or work out uptime from downtime. Free, no sign-up.", "url": "https://acueductodigitalmx-ops.github.io/sla-calculator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/">incident<span>/</span>toolbox</a>
+  <nav aria-label="Tools"><ul><li><a href="/sla-calculator/" aria-current=page>SLA calculator</a></li><li><a href="/incident-priority-matrix/">Priority matrix</a></li><li><a href="/incident-update-generator/">Update generator</a></li><li><a href="/mttr-calculator/">MTTR calculator</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+
+<p class="eyebrow">T-01 &nbsp;/&nbsp; SLA calculator</p>
+<h1>SLA uptime calculator</h1>
+<p class="lede">How much downtime does 99.9% actually allow? Enter an uptime target to see the downtime budget for each period, or enter downtime to see the uptime you achieved.</p>
+<div class="grid2">
+  <div class="panel">
+    <div class="field"><label for="pct">Uptime target (%)</label><input id="pct" type="number" inputmode="decimal" step="any" min="0" max="100" value="99.9"></div>
+    <div class="scroll"><table aria-live="polite"><thead><tr><th>Period</th><th class="num">Allowed downtime</th></tr></thead><tbody id="slaOut"></tbody></table></div>
+    <p class="muted">Month = 30.44 days, quarter = 91.31 days, year = 365.25 days.</p>
+  </div>
+  <div class="panel">
+    <h3 style="margin-top:0">Work backwards</h3>
+    <div class="field"><label for="down">Downtime</label><input id="down" type="number" inputmode="decimal" step="any" min="0" value="45"></div>
+    <div class="field"><label for="unit">Unit</label><select id="unit"><option value="60">minutes</option><option value="3600">hours</option><option value="1">seconds</option></select></div>
+    <div class="field"><label for="period">Over a period of</label><select id="period"><option value="day">one day</option><option value="week">one week</option><option value="month" selected>one month</option><option value="quarter">one quarter</option><option value="year">one year</option></select></div>
+    <p class="result" aria-live="polite">Uptime achieved<br><span class="big" id="achieved"></span></p>
+  </div>
+</div>
+<h2>Common SLA targets</h2>
+<div class="scroll"><table><thead><tr><th>Uptime</th><th class="num">Per day</th><th class="num">Per month</th><th class="num">Per year</th></tr></thead><tbody><tr><td>99%</td><td class="num" data-p="99" data-k="d"></td><td class="num" data-p="99" data-k="m"></td><td class="num" data-p="99" data-k="y"></td></tr><tr><td>99.5%</td><td class="num" data-p="99.5" data-k="d"></td><td class="num" data-p="99.5" data-k="m"></td><td class="num" data-p="99.5" data-k="y"></td></tr><tr><td>99.9%</td><td class="num" data-p="99.9" data-k="d"></td><td class="num" data-p="99.9" data-k="m"></td><td class="num" data-p="99.9" data-k="y"></td></tr><tr><td>99.95%</td><td class="num" data-p="99.95" data-k="d"></td><td class="num" data-p="99.95" data-k="m"></td><td class="num" data-p="99.95" data-k="y"></td></tr><tr><td>99.99%</td><td class="num" data-p="99.99" data-k="d"></td><td class="num" data-p="99.99" data-k="m"></td><td class="num" data-p="99.99" data-k="y"></td></tr><tr><td>99.999%</td><td class="num" data-p="99.999" data-k="d"></td><td class="num" data-p="99.999" data-k="m"></td><td class="num" data-p="99.999" data-k="y"></td></tr></tbody></table></div>
+<h2>Things to check in your SLA</h2>
+<p>Two services with the same 99.9% target can be measured very differently. Before you commit to a number, check what the agreement says about:</p>
+<ul>
+<li><strong>Measurement window.</strong> A monthly budget resets every month; a yearly one lets a bad month be balanced by good ones.</li>
+<li><strong>Planned maintenance.</strong> Most SLAs exclude announced maintenance windows from downtime. If yours doesn't, your real budget is smaller than it looks.</li>
+<li><strong>What counts as down.</strong> Complete outage only, or also severe degradation? Partial outages are where most disputes start.</li>
+<li><strong>When the clock starts.</strong> From the moment the failure began, or from when it was reported or detected.</li>
+</ul>
+<h2>Questions</h2>
+<details><summary>How much downtime is 99.9% uptime?</summary><p>About 43 minutes and 50 seconds per month, 1 minute 26 seconds per day, or 8 hours 46 minutes per year.</p></details>
+<details><summary>How much downtime is 99.99% uptime?</summary><p>About 4 minutes 23 seconds per month, or 52 minutes 36 seconds per year. At that level a single slow restart can use the whole monthly budget.</p></details>
+<details><summary>Why do different calculators give slightly different numbers?</summary><p>They use different month lengths. This one uses the average month (30.44 days). Some use 30 days, which gives about 43 minutes 12 seconds for 99.9%.</p></details>
+
+<aside class="kit" aria-label="Templates">
+  <p><strong>Need the whole process written down?</strong> The Major Incident Management Toolkit has 8 editable Word documents: classification policy, roles and RACI, a timed runbook, communication templates, review procedure and KPIs. <a href="https://acueducto.gumroad.com/l/kit-incidentes-mayores">Versión en español</a>.</p>
+  <a class="btn" href="https://acueducto.gumroad.com/l/major-incident-toolkit">See the toolkit</a>
+</aside>
+</div></main>
+<footer><div class="wrap">Incident Toolbox &middot; Free tools for IT incident and major incident managers. Calculations run in your browser; nothing you type is sent anywhere. &middot; 2026 Acueducto Digital</div></footer>
+<script>
+(function(){
+  var P={day:86400,week:604800,month:2629746,quarter:7889238,year:31557600};
+  function fmt(s){ if(!isFinite(s)||s<0) return '-'; s=Math.round(s); var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,o=[];
+    if(d) o.push(d+'d'); if(h) o.push(h+'h'); if(m) o.push(m+'m'); if(x||!o.length) o.push(x+'s'); return o.join(' '); }
+  var pct=document.getElementById('pct'), out=document.getElementById('slaOut');
+  function upd(){ var p=parseFloat(pct.value); var f=(100-p)/100; var lab={day:'Day',week:'Week',month:'Month',quarter:'Quarter',year:'Year'};
+    out.innerHTML=Object.keys(P).map(function(k){return '<tr><td>'+lab[k]+'</td><td class="num">'+(p>=0&&p<=100?fmt(P[k]*f):'-')+'</td></tr>';}).join(''); }
+  pct.addEventListener('input',upd); upd();
+  var down=document.getElementById('down'),unit=document.getElementById('unit'),per=document.getElementById('period'),ach=document.getElementById('achieved');
+  function back(){ var s=parseFloat(down.value)*parseFloat(unit.value); var u=100-(s/P[per.value])*100; ach.textContent=(isFinite(u)&&u>=0)?(u.toFixed(u>99.9?4:3)+'%'):'more downtime than the period'; }
+  [down,unit,per].forEach(function(e){e.addEventListener('input',back);}); back();
+  document.querySelectorAll('[data-p]').forEach(function(td){ var f=(100-parseFloat(td.dataset.p))/100; td.textContent=fmt({d:86400,m:2629746,y:31557600}[td.dataset.k]*f); });
+})();
+</script>
+</body>
+</html>

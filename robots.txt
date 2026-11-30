@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://acueductodigitalmx-ops.github.io/sitemap.xml

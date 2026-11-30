@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTTR and MTTD Calculator for Incident Reports</title>
+<meta name="description" content="Calculate mean time to detect, time to declare and mean time to restore from incident timestamps, with averages and medians.">
+<link rel="canonical" href="https://acueductodigitalmx-ops.github.io/mttr-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MTTR and MTTD Calculator for Incident Reports">
+<meta property="og:description" content="Calculate mean time to detect, time to declare and mean time to restore from incident timestamps, with averages and medians.">
+<meta property="og:url" content="https://acueductodigitalmx-ops.github.io/mttr-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b93d0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EIT%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "MTTR and MTTD Calculator for Incident Reports", "description": "Calculate mean time to detect, time to declare and mean time to restore from incident timestamps, with averages and medians.", "url": "https://acueductodigitalmx-ops.github.io/mttr-calculator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/">incident<span>/</span>toolbox</a>
+  <nav aria-label="Tools"><ul><li><a href="/sla-calculator/">SLA calculator</a></li><li><a href="/incident-priority-matrix/">Priority matrix</a></li><li><a href="/incident-update-generator/">Update generator</a></li><li><a href="/mttr-calculator/" aria-current=page>MTTR calculator</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+
+<p class="eyebrow">T-04 &nbsp;/&nbsp; MTTR calculator</p>
+<h1>MTTR and MTTD calculator</h1>
+<p class="lede">Enter the key timestamps for each incident to get time to detect, time to declare and time to restore, plus the averages for your report.</p>
+<div class="panel">
+  <div class="scroll"><table class="inputs">
+    <thead><tr><th>Incident</th><th>Impact started</th><th>Detected</th><th>Declared</th><th>Restored</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <div class="row-actions"><button class="btn ghost" id="add" type="button">Add incident</button></div>
+</div>
+<div class="panel" aria-live="polite">
+  <div class="scroll"><table>
+    <thead><tr><th>Incident</th><th class="num">Time to detect</th><th class="num">Time to declare</th><th class="num">Time to restore</th></tr></thead>
+    <tbody id="res"></tbody>
+  </table></div>
+</div>
+<h2>What each number tells you</h2>
+<ul>
+<li><strong>Mean time to detect (MTTD):</strong> impact start to detection. Long times point at monitoring and alerting gaps.</li>
+<li><strong>Time to declare:</strong> detection to the incident being declared. Few teams track it, and it is often where 30 or 40 minutes disappear before anyone opens a bridge.</li>
+<li><strong>Mean time to restore (MTTR):</strong> impact start to service restored, as experienced by the business.</li>
+</ul>
+<p>Averages hide outliers. With a small number of incidents per month, look at each incident's numbers as well as the mean, and report the median if one long incident skews everything.</p>
+
+<aside class="kit" aria-label="Templates">
+  <p><strong>Need the whole process written down?</strong> The Major Incident Management Toolkit has 8 editable Word documents: classification policy, roles and RACI, a timed runbook, communication templates, review procedure and KPIs. <a href="https://acueducto.gumroad.com/l/kit-incidentes-mayores">Versión en español</a>.</p>
+  <a class="btn" href="https://acueducto.gumroad.com/l/major-incident-toolkit">See the toolkit</a>
+</aside>
+</div></main>
+<footer><div class="wrap">Incident Toolbox &middot; Free tools for IT incident and major incident managers. Calculations run in your browser; nothing you type is sent anywhere. &middot; 2026 Acueducto Digital</div></footer>
+<script>
+(function(){
+  var rows=document.getElementById('rows'),res=document.getElementById('res'),n=0;
+  function cell(t,cls){return '<td><input type="datetime-local" class="'+cls+'" aria-label="'+t+'"></td>';}
+  function add(v){ n++; var tr=document.createElement('tr');
+    tr.innerHTML='<td><input type="text" class="id" value="INC-'+n+'" aria-label="Incident"></td>'+cell('Impact started','a')+cell('Detected','b')+cell('Declared','c')+cell('Restored','d')+'<td><button type="button" class="btn ghost del" aria-label="Remove incident">&times;</button></td>';
+    rows.appendChild(tr); if(v){['a','b','c','d'].forEach(function(k,i){tr.querySelector('.'+k).value=v[i];});}
+    tr.querySelectorAll('input').forEach(function(e){e.addEventListener('input',calc);});
+    tr.querySelector('.del').addEventListener('click',function(){tr.remove();calc();}); calc(); }
+  function t(tr,k){var v=tr.querySelector('.'+k).value;return v?new Date(v).getTime():NaN;}
+  function fmt(ms){ if(!isFinite(ms)) return '-'; if(ms<0) return 'check times'; var m=Math.round(ms/60000),h=Math.floor(m/60); return (h?h+'h ':'')+(m%60)+'m'; }
+  function med(a){ if(!a.length) return NaN; a=a.slice().sort(function(x,y){return x-y;}); var k=Math.floor(a.length/2); return a.length%2?a[k]:(a[k-1]+a[k])/2; }
+  function mean(a){ return a.length?a.reduce(function(s,x){return s+x;},0)/a.length:NaN; }
+  function calc(){ var D=[],C=[],R=[],h='';
+    rows.querySelectorAll('tr').forEach(function(tr){ var a=t(tr,'a'),b=t(tr,'b'),c=t(tr,'c'),d=t(tr,'d'),x=b-a,y=c-b,z=d-a;
+      if(isFinite(x)&&x>=0)D.push(x); if(isFinite(y)&&y>=0)C.push(y); if(isFinite(z)&&z>=0)R.push(z);
+      h+='<tr><td>'+(tr.querySelector('.id').value.replace(/[<>&]/g,''))+'</td><td class="num">'+fmt(x)+'</td><td class="num">'+fmt(y)+'</td><td class="num">'+fmt(z)+'</td></tr>'; });
+    h+='<tr><td><strong>Mean</strong></td><td class="num"><strong>'+fmt(mean(D))+'</strong></td><td class="num"><strong>'+fmt(mean(C))+'</strong></td><td class="num"><strong>'+fmt(mean(R))+'</strong></td></tr>';
+    h+='<tr><td>Median</td><td class="num">'+fmt(med(D))+'</td><td class="num">'+fmt(med(C))+'</td><td class="num">'+fmt(med(R))+'</td></tr>';
+    res.innerHTML=h; }
+  document.getElementById('add').addEventListener('click',function(){add();});
+  add(['2026-11-03T14:02','2026-11-03T14:09','2026-11-03T14:31','2026-11-03T15:20']);
+  add(['2026-11-17T09:40','2026-11-17T09:44','2026-11-17T09:52','2026-11-17T10:30']);
+})();
+</script>
+</body>
+</html>
